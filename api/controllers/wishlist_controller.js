@@ -21,24 +21,28 @@ exports.addWishlist = (req, res, next) => {
         const { country, notes, is_visited } = req.body;
 
         if (!country || !notes || is_visited === undefined) {
+            console.log('error at validator 1')
             return res.status(400).json({ 
                 message: 'country, notes, and is_visited are required!' 
             });
         }
 
-        if (is_visited !== 1 || is_visited !== 0){
+        if (parseInt(is_visited) !== 1 && parseInt(is_visited) !== 0){
+            console.log('error at validator 2')
             return res.status(400).json({ 
                 message: 'Status must be true or false!' 
             });
         }
 
         if (country.length > 64){
+            console.log('error at validator 3')
             return res.status(400).json({ 
                 message: 'Country character length must be less than 64 characters!' 
             });
         }
 
-        if (notes.length > 64){
+        if (notes.length > 255){
+            console.log('error at validator 4')
             return res.status(400).json({ 
                 message: 'Notes character length must be less than 255 characters!' 
             });
@@ -46,7 +50,7 @@ exports.addWishlist = (req, res, next) => {
 
         const stmt = `INSERT INTO wishlist (country, notes, is_visited) VALUES (?, ?, ?)`;
         
-        db.run(stmt, [country, notes, is_visited], function (err) {
+        db.run(stmt, [country, notes, parseInt(is_visited)], function (err) {
             if (err) {
                 return res.status(500).json({ message: err.message });
             }
@@ -96,7 +100,7 @@ exports.updateWishlist = (req, res, next) => {
                 return res.status(400).json({message: 'Invalid request body fields!'})
             }
         }
-        
+
         if (!updates || Object.keys(updates).length === 0) {
             return res.status(400).json({ message: 'At least one field is required to update.' });
         }

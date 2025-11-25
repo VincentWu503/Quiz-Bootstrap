@@ -116,6 +116,7 @@ export default function WishlistPage() {
     return (
         <Container style={{maxWidth: '75%'}}>
             <div className="list-group mt-4 mb-4">
+                <h1 className="text-center pb-4">Wishlist Saya</h1>
                 {wishlistItems.length === 0 && (
                     <div className="text-center text-muted">
                         <p>Tidak ada wishlist. Tambahkan data terlebih dahulu.</p>
